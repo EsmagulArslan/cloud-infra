@@ -1,0 +1,20 @@
+# Kubernetes deployment iskeleti (Hafta 2)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ml-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ml-backend
+  template:
+    metadata:
+      labels:
+        app: ml-backend
+    spec:
+      containers:
+        - name: backend
+          image: ml-product-platform-backend:latest
+          ports:
+            - containerPort: 8000
